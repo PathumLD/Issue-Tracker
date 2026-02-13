@@ -1,20 +1,27 @@
-export enum IssueStatus {
-    OPEN = 'Open',
-    IN_PROGRESS = 'In Progress',
-    RESOLVED = 'Resolved'
-}
+export const IssueStatus = {
+    OPEN: 'Open',
+    IN_PROGRESS: 'In Progress',
+    RESOLVED: 'Resolved',
+    CLOSED: 'Closed'
+} as const;
 
-export enum IssuePriority {
-    HIGH = 'High',
-    MEDIUM = 'Medium',
-    LOW = 'Low'
-}
+export type IssueStatus = typeof IssueStatus[keyof typeof IssueStatus];
 
-export enum IssueSeverity {
-    CRITICAL = 'Critical',
-    MAJOR = 'Major',
-    MINOR = 'Minor'
-}
+export const IssuePriority = {
+    HIGH: 'High',
+    MEDIUM: 'Medium',
+    LOW: 'Low'
+} as const;
+
+export type IssuePriority = typeof IssuePriority[keyof typeof IssuePriority];
+
+export const IssueSeverity = {
+    CRITICAL: 'Critical',
+    MAJOR: 'Major',
+    MINOR: 'Minor'
+} as const;
+
+export type IssueSeverity = typeof IssueSeverity[keyof typeof IssueSeverity];
 
 export interface User {
     id: string;
@@ -38,6 +45,7 @@ export interface IssueStats {
     [IssueStatus.OPEN]: number;
     [IssueStatus.IN_PROGRESS]: number;
     [IssueStatus.RESOLVED]: number;
+    [IssueStatus.CLOSED]: number;
 }
 
 export interface PaginationInfo {

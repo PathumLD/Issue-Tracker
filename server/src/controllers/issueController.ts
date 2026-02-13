@@ -148,7 +148,8 @@ export const getIssueStats = async (req: AuthRequest, res: Response): Promise<vo
         const formattedStats = {
             [IssueStatus.OPEN]: 0,
             [IssueStatus.IN_PROGRESS]: 0,
-            [IssueStatus.RESOLVED]: 0
+            [IssueStatus.RESOLVED]: 0,
+            [IssueStatus.CLOSED]: 0
         };
 
         stats.forEach(stat => {

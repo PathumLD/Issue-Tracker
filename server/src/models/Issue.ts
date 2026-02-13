@@ -3,7 +3,8 @@ import mongoose, { Document, Schema } from 'mongoose';
 export enum IssueStatus {
     OPEN = 'Open',
     IN_PROGRESS = 'In Progress',
-    RESOLVED = 'Resolved'
+    RESOLVED = 'Resolved',
+    CLOSED = 'Closed'
 }
 
 export enum IssuePriority {
