@@ -7,6 +7,13 @@ interface ConfirmDialogProps {
     onCancel: () => void;
 }
 
+const variantStyles: Record<string, string> = {
+    danger: 'bg-danger text-white hover:bg-red-600',
+    success: 'bg-success text-white hover:bg-emerald-600',
+    warning: 'bg-warning text-white hover:bg-amber-600',
+    primary: 'bg-accent text-white hover:bg-accent-hover',
+};
+
 export default function ConfirmDialog({
     title,
     message,
@@ -15,26 +22,29 @@ export default function ConfirmDialog({
     onConfirm,
     onCancel,
 }: ConfirmDialogProps) {
-    const btnClass = variant === 'danger'
-        ? 'btn btn-danger'
-        : variant === 'success'
-            ? 'btn btn-success'
-            : variant === 'warning'
-                ? 'btn btn-secondary' // Warning content usually uses secondary or distinct style, but keeping it simple
-                : 'btn btn-primary';
-
     return (
-        <div className="modal-overlay" onClick={onCancel}>
-            <div className="modal" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '400px' }}>
-                <h2>{title}</h2>
-                <p style={{ marginBottom: '24px', color: 'rgba(255,255,255,0.7)' }}>
-                    {message}
-                </p>
-                <div className="modal-actions">
-                    <button onClick={onCancel} className="btn btn-secondary">
+        <div
+            className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center z-50 animate-fade-in"
+            onClick={onCancel}
+        >
+            <div
+                className="bg-white border border-border rounded-2xl p-7 w-[90%] max-w-md shadow-2xl animate-slide-up"
+                onClick={(e) => e.stopPropagation()}
+            >
+                <h2 className="text-lg font-bold text-text-primary mb-2">{title}</h2>
+                <p className="text-sm text-text-secondary mb-7 leading-relaxed">{message}</p>
+
+                <div className="flex gap-3 justify-end">
+                    <button
+                        onClick={onCancel}
+                        className="px-5 py-2.5 bg-white border border-border text-text-secondary rounded-xl text-sm font-medium hover:bg-slate-50 hover:text-text-primary transition-colors"
+                    >
                         Cancel
                     </button>
-                    <button onClick={onConfirm} className={btnClass}>
+                    <button
+                        onClick={onConfirm}
+                        className={`px-5 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 shadow-sm ${variantStyles[variant] || variantStyles.danger}`}
+                    >
                         {confirmLabel}
                     </button>
                 </div>

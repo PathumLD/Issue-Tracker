@@ -49,75 +49,83 @@ export default function IssueModal({ mode, issue, onSubmit, onClose }: IssueModa
         onSubmit(formData);
     };
 
-    return (
-        <div className="modal-overlay" onClick={onClose}>
-            <div className="modal" onClick={(e) => e.stopPropagation()}>
-                <h2>{mode === 'create' ? 'Create New Issue' : 'Edit Issue'}</h2>
+    const inputClasses = "w-full px-4 py-3 bg-white border border-border rounded-xl text-text-primary placeholder-text-secondary text-sm transition-all duration-200 focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent-light";
+    const selectClasses = "w-full px-4 py-3 bg-white border border-border rounded-xl text-text-primary text-sm cursor-pointer transition-all duration-200 focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent-light appearance-none";
+    const labelClasses = "block text-sm font-medium text-text-secondary mb-1.5";
 
-                <form onSubmit={handleSubmit}>
-                    <div className="form-group">
-                        <label>Title</label>
+    return (
+        <div
+            className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center z-50 animate-fade-in"
+            onClick={onClose}
+        >
+            <div
+                className="bg-white border border-border rounded-2xl p-7 w-[90%] max-w-xl max-h-[90vh] overflow-y-auto shadow-2xl animate-slide-up"
+                onClick={(e) => e.stopPropagation()}
+            >
+                <h2 className="text-xl font-bold text-text-primary mb-6">
+                    {mode === 'create' ? 'Create New Issue' : 'Edit Issue'}
+                </h2>
+
+                <form onSubmit={handleSubmit} className="space-y-5">
+                    <div>
+                        <label className={labelClasses}>Title</label>
                         <input
                             type="text"
                             value={formData.title}
                             onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                             required
                             placeholder="Enter issue title"
+                            className={inputClasses}
                         />
                     </div>
 
-                    <div className="form-group">
-                        <label>Description</label>
+                    <div>
+                        <label className={labelClasses}>Description</label>
                         <textarea
                             value={formData.description}
                             onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                             required
                             placeholder="Describe the issue..."
                             rows={4}
-                            style={{
-                                width: '100%',
-                                padding: '14px 16px',
-                                border: '1px solid rgba(255,255,255,0.1)',
-                                borderRadius: '10px',
-                                background: 'rgba(255,255,255,0.05)',
-                                color: '#fff',
-                                fontSize: '15px',
-                                fontFamily: 'inherit',
-                                resize: 'vertical',
-                            }}
+                            className={`${inputClasses} resize-y`}
                         />
                     </div>
 
-                    <div className="form-group">
-                        <label>Priority</label>
-                        <select
-                            value={formData.priority}
-                            onChange={(e) => setFormData({ ...formData, priority: e.target.value as IssuePriority })}
-                        >
-                            <option value={IssuePriority.HIGH}>High</option>
-                            <option value={IssuePriority.MEDIUM}>Medium</option>
-                            <option value={IssuePriority.LOW}>Low</option>
-                        </select>
-                    </div>
+                    <div className="grid grid-cols-2 gap-4">
+                        <div>
+                            <label className={labelClasses}>Priority</label>
+                            <select
+                                value={formData.priority}
+                                onChange={(e) => setFormData({ ...formData, priority: e.target.value as IssuePriority })}
+                                className={selectClasses}
+                            >
+                                <option value={IssuePriority.HIGH}>High</option>
+                                <option value={IssuePriority.MEDIUM}>Medium</option>
+                                <option value={IssuePriority.LOW}>Low</option>
+                            </select>
+                        </div>
 
-                    <div className="form-group">
-                        <label>Severity</label>
-                        <select
-                            value={formData.severity}
-                            onChange={(e) => setFormData({ ...formData, severity: e.target.value as IssueSeverity })}
-                        >
-                            <option value={IssueSeverity.CRITICAL}>Critical</option>
-                            <option value={IssueSeverity.MAJOR}>Major</option>
-                            <option value={IssueSeverity.MINOR}>Minor</option>
-                        </select>
+                        <div>
+                            <label className={labelClasses}>Severity</label>
+                            <select
+                                value={formData.severity}
+                                onChange={(e) => setFormData({ ...formData, severity: e.target.value as IssueSeverity })}
+                                className={selectClasses}
+                            >
+                                <option value={IssueSeverity.CRITICAL}>Critical</option>
+                                <option value={IssueSeverity.MAJOR}>Major</option>
+                                <option value={IssueSeverity.MINOR}>Minor</option>
+                            </select>
+                        </div>
                     </div>
 
                     {mode === 'edit' && (
-                        <div className="form-group">
-                            <label>Status</label>
+                        <div>
+                            <label className={labelClasses}>Status</label>
                             <select
                                 value={formData.status || IssueStatus.OPEN}
                                 onChange={(e) => setFormData({ ...formData, status: e.target.value as IssueStatus })}
+                                className={selectClasses}
                             >
                                 <option value={IssueStatus.OPEN}>Open</option>
                                 <option value={IssueStatus.IN_PROGRESS}>In Progress</option>
@@ -127,11 +135,18 @@ export default function IssueModal({ mode, issue, onSubmit, onClose }: IssueModa
                         </div>
                     )}
 
-                    <div className="modal-actions">
-                        <button type="button" onClick={onClose} className="btn btn-secondary">
+                    <div className="flex gap-3 justify-end pt-2">
+                        <button
+                            type="button"
+                            onClick={onClose}
+                            className="px-5 py-2.5 bg-white border border-border text-text-secondary rounded-xl text-sm font-medium hover:bg-slate-50 hover:text-text-primary transition-colors"
+                        >
                             Cancel
                         </button>
-                        <button type="submit" className="btn btn-primary">
+                        <button
+                            type="submit"
+                            className="px-5 py-2.5 bg-accent text-white font-semibold rounded-xl text-sm transition-all duration-200 hover:bg-accent-hover shadow-sm"
+                        >
                             {mode === 'create' ? 'Create Issue' : 'Update Issue'}
                         </button>
                     </div>

@@ -5,7 +5,6 @@ import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
 import IssueDetail from './pages/IssueDetail';
 import ProtectedRoute from './components/ProtectedRoute';
-import './App.css';
 
 function App() {
   const { isAuthenticated } = useAuthStore();
